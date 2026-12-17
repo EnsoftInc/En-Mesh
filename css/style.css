@@ -191,7 +191,7 @@ footer a:hover {
 /* 滑鼠移上去 */
 .carousel-control-prev:hover,
 .carousel-control-next:hover{
-    background-color: #efefef;
+    background-color: #e0e0e0;
     opacity: 1;
 }
 
@@ -250,6 +250,8 @@ footer a:hover {
     opacity: 0;
     transition: opacity 0.3s;
 }
+
+
 
 /* 顯示方框的觸發條件 (此處設定為 hover) */
 .tooltip-text:hover .tooltip-box {
@@ -443,5 +445,108 @@ footer a:hover {
     .enmesh-icons img {
         width: 48px;
         height: 48px;
+    }
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* =================================
+   Example Section
+================================= */
+
+.examples-section {
+    background: #f4f6fa;
+    padding: 60px 0;
+}
+
+.examples-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #182848;
+    margin-bottom: 12px;
+}
+
+/* Card */
+.example-card {
+    display: block;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+/* Image */
+.example-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    padding: 15px;
+    background: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+/* Caption */
+.example-caption {
+    padding: 14px 8px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #263b60;
+    border-top: 1px solid #edf0f5;
+}
+
+/* Hover */
+.example-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-color: #4b70b5;
+}
+
+.example-card:hover img {
+    transform: scale(1.05);
+}
+
+.example-card:hover .example-caption {
+    color: #1d55a5;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    .examples-section {
+        padding: 35px 0;
+    }
+
+    .examples-title {
+        font-size: 1.5rem;
+    }
+
+    .example-card img {
+        height: 125px;
+        padding: 10px;
+    }
+
+    .example-caption {
+        font-size: 0.9rem;
+        padding: 10px 5px;
     }
 }
