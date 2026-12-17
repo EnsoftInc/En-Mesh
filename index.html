@@ -47,71 +47,128 @@ document.querySelectorAll('img').forEach(img => {
 		<h2 class="mb-4"><strong>En-Mesh – A Mesh Generation Package for Computational Mechanics</strong></h2>
         
         <!-- 圖片容器：加一點 padding 讓圖片像是在圖紙上 -->
-<div class="bg-transparent p-2 d-inline-block rounded shadow-sm border-2 mx-auto text-center enmesh-container">
+	<div class="bg-transparent p-2 d-inline-block rounded shadow-sm border-2 mx-auto text-center enmesh-container">
 
-    <img src="./images/logowithstar.png"
-         alt="En-Mesh"
-         class="img-fluid border-0 enmesh-logo">
-
-    <div class="img-zoom-container overflow-hidden rounded m-auto enmesh-icons">
-
-        <a href="enmeshgun.html">
-            <img src="./images/thumbgun.png"
-                 alt="Gun Barrel"
-                 class="img-fluid rounded-pill border border-primary border-4">
-        </a>
-
-        <a href="enmeshrocket.html">
-            <img src="./images/thumbrocket.png"
-                 alt="Rocket Nozzle"
-                 class="img-fluid rounded-pill border border-primary border-4">
-        </a>
-
-        <a href="enmeshspring_video.html">
-            <img src="./images/thumbspring.png"
-                 alt="Spring"
-                 class="img-fluid rounded-pill border border-primary border-4">
-        </a>
-
-        <a href="enmeshtire.html">
-            <img src="./images/thumbtire.png"
-                 alt="Tire"
-                 class="img-fluid rounded-pill border border-primary border-4">
-        </a>
-
-        <a href="enmeshairfoil.html">
-            <img src="./images/thumbairfoil.png"
-                 alt="Airfoil"
-                 class="img-fluid rounded-pill border border-primary border-4">
-        </a>
-
-        <a href="enmeshwaterjacket.html">
-            <img src="./images/thumbwaterjacket.png"
-                 alt="Water Jacket"
-                 class="img-fluid rounded-pill border border-primary border-4">
-        </a>
-
-        <a href="enmesh4pile.html">
-            <img src="./images/thumb4pile.png"
-                 alt="4 Pile"
-                 class="img-fluid rounded-pill border border-primary border-4">
-        </a>
-
-        <a href="enmeshcrank.html">
-            <img src="./images/thumbcrankshaft.png"
-                 alt="Crank Shaft"
-                 class="img-fluid rounded-pill border border-primary border-4">
-        </a>
-    </div>
-</div>
-
-        <div class="mt-4 text-dark" style="font-weight: 500;">
+		<img src="./images/logowithstar.png" alt="En-Mesh" class="img-fluid border-0 enmesh-logo">
+	</div>
+        <div class="mt-4 text-dark" style="font-weight: 500; text-align:center;">
             <!-- 這裡可以放置簡短介紹，加粗字體以對抗透明背景 -->
-            <p>Innovative Grid Generation & Topological Analysis.</p><br>
-			<h2><b>Under construction with more updates coming</h2></b>
+            <p>Innovative Grid Generation & Topological Analysis.</p>
+			<h3 class="mt-3 text-center">Under construction with more updates coming</h3>
         </div>
-    </section>
 
+
+    </section>
+	
+
+<!-- Example Area -->
+<section class="section-content py-5 mt-4">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="examples-title">Mesh Generation Examples</h2>
+            <p class="text-muted">
+                Explore En-Mesh applications and demonstrations.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Example 1 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="enmeshwaterjacket.html" class="example-card">
+                    <img src="./images/thumbwaterjacket.png"
+                         alt="Water Jacket">
+                    <div class="example-caption">
+                        Water Jacket
+                    </div>
+                </a>
+            </div>
+            <!-- Example 2 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="enmeshgun.html" class="example-card">
+                    <img src="./images/thumbgun.png"
+                         alt="Gun Barrel">
+                    <div class="example-caption">
+                        Gun Barrel
+                    </div>
+                </a>
+            </div>
+
+            <!-- Example 3 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="enmeshrocket.html" class="example-card">
+                    <img src="./images/thumbrocket.png"
+                         alt="Rocket Nozzle">
+                    <div class="example-caption">
+                        Rocket Nozzle
+                    </div>
+                </a>
+            </div>
+
+            <!-- Example 4 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="enmeshspring.html" class="example-card">
+                    <img src="./images/thumbspring.png"
+                         alt="Spring">
+                    <div class="example-caption">
+                        Spring
+                    </div>
+                </a>
+            </div>
+
+
+            <!-- Example 5 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="enmeshcrank.html" class="example-card">
+                    <img src="./images/thumbcrankshaft.png"
+                         alt="Crank Shaft">
+                    <div class="example-caption">
+                        Crank Shaft
+                    </div>
+                </a>
+            </div>
+
+            <!-- Example 6 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="enmesh4pile.html" class="example-card">
+                    <img src="./images/thumbpilegroup.png"
+                         alt="4 Pile">
+                    <div class="example-caption">
+                        Pile Group
+                    </div>
+                </a>
+            </div>
+
+
+            <!-- Example 7 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="enmeshtire.html" class="example-card">
+                    <img src="./images/thumbtire.png"
+                         alt="Tire">
+                    <div class="example-caption">
+                        Tire
+                    </div>
+                </a>
+            </div>
+            <!-- Example 8 --
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="enmeshairfoil.html" class="example-card">
+                    <img src="./images/thumbairfoil.png"
+                         alt="Airfoil">
+                    <div class="example-caption">
+                        Airfoil
+                    </div>
+                </a>
+            </div>
+-->
+        </div>
+    </div>
+</section>
+<!-- End Example Area -->
+
+</div>
 </div><!-- Ended container -->
 
 <a href="#" id="backToTop">TOP &#129137;</a>
@@ -169,6 +226,43 @@ document.querySelectorAll('img').forEach(img => {
       console.error('載入內容時出錯:', error);
       document.getElementById('footer-container').innerHTML = '<p>載入內容失敗。</p>';
     });
+
+// card 動畫顯示
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = document.querySelectorAll(".example-card");
+
+    // Stagger animation delay
+    cards.forEach((card, index) => {
+        card.style.transitionDelay = `${index * 120}ms`;
+    });
+
+    // Observe cards entering viewport
+    const observer = new IntersectionObserver((entries, observer) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                // Animate only once
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -30px 0px"
+    });
+
+    cards.forEach(card => {
+        observer.observe(card);
+    });
+
+});
+
 </script>
 
 </body>
