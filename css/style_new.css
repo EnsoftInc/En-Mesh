@@ -1,0 +1,650 @@
+/* --- style.css --- */
+
+/* 全局設定：機械製圖風格 (Mechanical Drafting Style) */
+body {
+    background-color: #ffffff;
+    color: #222; /* 字體加深，因為背景變複雜了 */
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    /* 
+       這裡使用了多重背景技術：
+       1. 最上層：藍色網格 (方格紙效果)
+       2. 下層：機械齒輪與製圖線條的 SVG 水印 (無需外部圖片)
+    */
+    background-image: 
+        /* 層次 1: 垂直網格線 */
+        linear-gradient(rgba(0, 51, 153, 0.1) 1px, transparent 3px),
+        /* 層次 2: 水平網格線 */
+        linear-gradient(90deg, rgba(0, 12, 153, 0.1) 1px, transparent 3px),
+        /* 層次 3: 機械製圖圖樣 (SVG 編碼) */
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23003366' stroke-width='0.5' opacity='0.15'%3E%3C!-- 齒輪形狀 --%3E%3Cpath d='M50 25 L50 15 M50 85 L50 75 M15 50 L25 50 M85 50 L75 50 M28 28 L35 35 M72 72 L65 65 M28 72 L35 65 M72 28 L65 35' /%3E%3Ccircle cx='50' cy='50' r='20' /%3E%3Ccircle cx='50' cy='50' r='10' stroke-dasharray='2,2'/%3E%3C!-- 十字準星與輔助線 --%3E%3Cpath d='M0 0 L10 10 M100 100 L90 90 M0 100 L10 90 M100 0 L90 10' /%3E%3C/g%3E%3C/svg%3E");
+
+    /* 設定背景大小：網格 30px，機械圖樣 150px */
+    background-size: 30px 30px, 30px 30px, 150px 150px;
+    background-position: 0 0, 0 0, center center;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #666; 
+    /* 圖片陰影加深，增加立體感 */
+    /*box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+    /*background-color: #fff; /* 圖片若有透明處補白底 */
+}
+
+/*Prevent Image Copying*/
+img {
+  -webkit-touch-callout: none; /* Disables long-press menu on iOS */
+  -webkit-user-select: none;   /* Safari */
+  user-select: none;           /* Standard syntax to block text/image selection */
+  pointer-events: none;        /* Blocks all mouse click and drag events */
+}
+
+
+
+h4 {
+    text-align: justify; 
+    width: 95%; 
+    color: #003366; 
+    font-weight: 600;
+
+}
+
+h2 strong {
+    color: #002244; text-align: justify;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8); /* 標題加白邊，防背景干擾 */
+}
+
+/* 下拉選單優化 */
+.dropdown-item {
+    text-align: center;  
+    background: transparent;
+    color: #333;
+}
+.dropdown-item:hover {
+    background-color: #232323;/*#e9ecef;*/
+    color: #003366;
+    font-weight: bold;
+}
+.dropdown-menu {
+    padding: 0;
+    border: 1px solid #999;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* 連結按鈕樣式 */
+#backToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none; 
+    font-size: 16px;
+    text-decoration: none;
+    background-color: #003366;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 2px; /* 改成微方角，比較像工程軟體 */
+    transition: opacity 0.3s;
+    z-index: 1000;
+    opacity: 0.8;
+    border: 1px solid #fff;
+}
+
+#backToTop:hover {
+    background-color: #0056b3;
+    opacity: 1;
+}
+
+/* Contact Us 按鈕化樣式 */
+.contact-btn {
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 10px;
+    padding: 8px 15px !important; /* 增加內距讓它變大 */
+    margin-left: 10px;
+    transition: all 0.5s ease;
+}
+
+/* Hover 時的效果 */
+.contact-btn:hover {
+    background-color: #555; /* 背景變灰色 */
+    color: #efefef !important;    /* 文字變黑色 */
+    border-color: #ffc107;
+    box-shadow: 0 0 10px rgba(255, 193, 250, 0.5); /* 發光效果 */
+    font-weight: bold;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    color: #ffffff !important;
+    background-color: #333333 !important;
+}
+
+
+/* ============ desktop view ============ */
+@media all and (min-width: 992px) {
+    .navbar .nav-item .dropdown-menu{ display: none; }
+    .navbar .nav-item:hover .dropdown-menu{ display: block; }
+    .navbar .nav-item .dropdown-menu{ margin-top:0;}
+    h3, h4 {text-align:justify; margin:1rem;}
+	h2 { font-size:1.8rem; }
+    .dropdown-item {text-align: left; color: #000;}
+	.dropdown-item:hover,
+.dropdown-item:focus {
+    color: #ffffff !important;
+    background-color: #333333 !important;
+}
+
+}	
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    padding: 20px 0;
+    background-color: rgba(248, 249, 250, 0.9); /* 微透明灰底 */
+    color: #444;
+    border-top: 3px solid #003366; /* 加粗頂部線條，更有工程圖紙感 */
+}
+
+footer a {
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    color: #003366;
+}
+
+/* 內容區塊：極致透明與毛玻璃 */
+.section-content {
+    /* 白色背景，透明度調整為 0.45 (非常透) */
+    background: rgba(255, 255, 255, 0.1); 
+    
+    /* 毛玻璃濾鏡：模糊背景，讓前景文字浮出來 */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(4px); /* 支援 Safari */
+    
+    padding: 1rem;
+	
+/* 減少 Navbar 與圖片之間的距離 */
+	padding-top: 10px !important;
+    padding-bottom: 15px !important;
+	
+    border-radius: 4px;
+    /* 加上雙層邊框，模擬圖紙的圖框 */
+    border: 2px solid rgba(0, 51, 102, 0.2); 
+    box-shadow: 
+        inset 0 0 0 1px rgba(255,255,255,0.5), /* 內光暈 */
+        0 5px 15px rgba(0,0,0,0.1); /* 外陰影 */
+}
+/* 圖片輪播區域 */
+#pileCarousel {
+    margin-top: 0;
+
+}
+
+.carousel-item img{
+    height: 600px;
+    object-fit: contain;   /* 如果是工程圖建議 contain */
+    background: #000;      /* 黑底更專業 */
+}
+/* 左右按鈕背景 */
+.carousel-control-prev,
+.carousel-control-next{
+    width: 30px;
+    background-color: #fff;
+    opacity: 0.5;
+}
+
+/* 滑鼠移上去 */
+.carousel-control-prev:hover,
+.carousel-control-next:hover{
+    background-color: #e0e0e0;
+    opacity: 1;
+}
+
+/* icon 改成深色 */
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+    filter: invert(1) grayscale(100%);
+}
+
+/* 輪播圖片背景 */
+.carousel-item{
+    background-color: #ffffff;
+}
+
+.carousel-item img{
+    background-color: #ffffff;
+    object-fit: contain;   /* 工程圖保持完整比例 */
+    height: 600px;         /* 可自行調整 */
+}
+
+/* Custom CSS */
+.img-zoom-container a img {
+  transition: transform 0.3s ease; /* Makes the scaling smooth */
+  display: inline-block;            /* Ensures transform works properly */
+}
+
+/* Hover state */
+.img-zoom-container a:hover img {
+  transform: scale(1.05);          /* Increases size by exactly 10% */
+}
+
+/* 設定具有說明文字的樣式 */
+.tooltip-text {
+    position: relative;
+    cursor: help; /* 滑鼠游標變成問號 */
+    color: #0066cc; /* 連結顏色 */
+    border-bottom: 1px dotted #0066cc; /* 底下虛線表示可點擊或懸停 */
+}
+
+/* 當滑鼠懸停或點擊時顯示方框 */
+.tooltip-text .tooltip-box {
+    visibility: hidden;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 6px;
+    position: absolute;
+    z-index: 10;
+    bottom: 125%; /* 將方框置於文字上方 */
+    left: 50%;
+    transform: translateX(-50%); /* 水平置中對齊 */
+    white-space: nowrap;
+    
+    /* 動態效果：淡入 */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+
+
+/* 顯示方框的觸發條件 (此處設定為 hover) */
+.tooltip-text:hover .tooltip-box {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 說明方框的小箭頭 */
+.tooltip-text .tooltip-box::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+/* =========================
+   En-Mesh Main Container
+   ========================= */
+
+.enmesh-container {
+    max-width: 100%;
+}
+
+
+/* =========================
+   Logo
+   ========================= */
+
+.enmesh-logo {
+    width: 600px;
+    max-width: 95vw;
+}
+
+
+/* =========================
+   Icon Row
+   ========================= */
+
+.enmesh-icons {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    margin: 12px auto 0;
+    padding: 0 5px;
+
+    gap: 12px;
+}
+
+
+/* Each icon link */
+.enmesh-icons a {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* Icon image */
+.enmesh-icon {
+    width: 80px;
+    height: 80px;
+
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    border-width: 4px !important;
+}
+
+
+/* =========================
+   Tablet
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .enmesh-logo {
+        width: 500px;
+        max-width: 92vw;
+    }
+
+    .enmesh-icons {
+        gap: 8px;
+        padding: 0 4px;
+    }
+
+    .enmesh-icon {
+        width: 65px;
+        height: 65px;
+        border-width: 3px !important;
+    }
+}
+
+/* En-Mesh 外框 */
+.enmesh-container {
+    max-width: 100%;
+}
+
+/* Logo */
+.enmesh-logo {
+    width: 600px;
+    max-width: 90vw;
+}
+
+/* Icon container */
+.enmesh-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Icon */
+.enmesh-icons a {
+    display: block;
+    flex: 0 0 auto;
+}
+
+.enmesh-icons img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ===== Tablet ===== */
+@media (max-width: 768px) {
+
+    .enmesh-logo {
+        width: 500px;
+        max-width: 90vw;
+    }
+
+    .enmesh-icons {
+        gap: 10px;
+        padding: 5px;
+    }
+
+    .enmesh-icons img {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+
+/* ===== Mobile ===== */
+@media (max-width: 576px) {
+
+    .enmesh-container {
+        width: 100%;
+        padding: 8px !important;
+    }
+
+    .enmesh-logo {
+        width: 100%;
+        max-width: 95vw;
+    }
+
+    .enmesh-icons {
+        gap: 8px;
+        padding: 5px 2px;
+    }
+
+    .enmesh-icons img {
+        width: 55px;
+        height: 55px;
+        border-width: 3px !important;
+    }
+}
+
+
+/* ===== Small Mobile ===== */
+@media (max-width: 400px) {
+
+    .enmesh-icons {
+        gap: 6px;
+    }
+
+    .enmesh-icons img {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* =================================
+   Example Section
+================================= */
+
+.examples-section {
+    background: #f4f6fa;
+    padding: 60px 0;
+}
+
+.examples-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #182848;
+    margin-bottom: 12px;
+}
+
+/* Card */
+.example-card {
+    display: block;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+/* Image */
+.example-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    padding: 15px;
+    background: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+/* Caption */
+.example-caption {
+    padding: 14px 8px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #263b60;
+    border-top: 1px solid #edf0f5;
+}
+
+/* Hover */
+.example-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-color: #4b70b5;
+}
+
+.example-card:hover img {
+    transform: scale(1.05);
+}
+
+.example-card:hover .example-caption {
+    color: #1d55a5;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    .examples-section {
+        padding: 35px 0;
+    }
+
+    .examples-title {
+        font-size: 1.5rem;
+    }
+
+    .example-card img {
+        height: 125px;
+        padding: 10px;
+    }
+
+    .example-caption {
+        font-size: 0.9rem;
+        padding: 10px 5px;
+    }
+}
+
+/* =================================
+   Example Card Scroll Animation
+================================= */
+
+.example-card {
+    opacity: 0;
+    transform: translateY(50px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Card becomes visible */
+.example-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover effect */
+.example-card.show:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+    border-color: #4b70b5;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .example-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* 隱藏原本圖片左右兩側的控制區 */
+.carousel-control-prev,
+.carousel-control-next {
+    display: none;
+}
+
+/* 圖片下方的導覽區 */
+.carousel-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    background: #fff;
+}
+
+/* 左右按鈕 */
+.carousel-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #343a40;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-nav-btn:hover {
+    background: #6c63ff;
+    border-color: #6c63ff;
+    color: #fff;
+}
+
+/* 手機版 */
+@media (max-width: 576px) {
+    .carousel-navigation {
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .carousel-nav-btn {
+        padding: 9px 18px;
+        font-size: 14px;
+    }
+}
