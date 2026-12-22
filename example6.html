@@ -23,19 +23,21 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"crossorigin="anonymous"></script>
 
 <script>
-document.querySelectorAll('img').forEach(img => {
+//document.querySelectorAll('img').forEach(img => {
   // Disable right-click context menu
-  img.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-  });
+//  img.addEventListener('contextmenu', (e) => {
+//    e.preventDefault();
+//  });
 
   // Disable dragging the image to the desktop
   img.addEventListener('dragstart', (e) => {
     e.preventDefault();
   });
 });
+</script>
 
-  /* 解決手機版按鈕被指示點遮擋的問題 */
+<style>
+ /* 解決手機版按鈕被指示點遮擋的問題 */
     .carousel-navigation {
       position: relative;
       z-index: 10;
