@@ -604,18 +604,28 @@ footer a:hover {
     display: none;
 }
 
-/* 圖片下方的導覽區 */
+/* 隱藏原本圖片左右兩側的控制區 */
+.carousel-control-prev,
+.carousel-control-next {
+    display: none;
+}
+
+/* 圖片下方的導覽區：加入 relative 與高 z-index 確保不被指示點遮擋 */
 .carousel-navigation {
+    position: relative;
+    z-index: 10;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
-    padding: 20px 0;
+    padding: 12px 0;
     background: #fff;
 }
 
 /* 左右按鈕 */
 .carousel-nav-btn {
+    position: relative;
+    z-index: 11;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -627,6 +637,7 @@ footer a:hover {
     color: #fff;
     font-size: 15px;
     cursor: pointer;
+    touch-action: manipulation; /* 優化手機觸控點擊反應 */
     transition: all 0.3s ease;
 }
 
@@ -636,17 +647,10 @@ footer a:hover {
     color: #fff;
 }
 
-/* 手機版 */
-@media (max-width: 576px) {
-    .carousel-navigation {
-        gap: 15px;
-        padding: 15px 0;
-    }
-
-    .carousel-nav-btn {
-        padding: 9px 18px;
-        font-size: 14px;
-    }
+/* 桌機版指示點微調，避免過多點數溢出 */
+#pileCarousel .carousel-indicators {
+    z-index: 2;
+    margin-bottom: 0.5rem;
 }
 
 /* Section 高度自動調整 */
@@ -672,27 +676,42 @@ footer a:hover {
     width: 100%;
     height: auto;
     object-fit: contain;
+    background-color: #ffffff;
 }
 
-/* 手機版 */
+/* 手機版專屬優化 */
 @media (max-width: 768px) {
     .section-content {
-        height: auto;
-        min-height: 0;
         padding-top: 5px !important;
-        padding-bottom: 10px !important;
+        padding-bottom: 8px !important;
     }
 
-    #pileCarousel {
-        height: auto;
+    /* 讓指示點在手機版改為「不重疊」的正常排列並縮小，徹底解決遮擋按鈕與空白過多問題 */
+    #pileCarousel .carousel-indicators {
+        position: static;
+        flex-wrap: wrap;
+        margin: 6px 10px;
+        z-index: 1;
     }
 
-    #pileCarousel .carousel-item img {
-        width: 100%;
-        height: auto;
+    #pileCarousel .carousel-indicators [data-bs-target] {
+        width: 12px;
+        height: 3px;
+        border-top: 4px solid transparent;
+        border-bottom: 4px solid transparent;
+        margin: 1px 2px;
+        background-color: #003366; /* 配合機械製圖深藍色，白底上才看得見 */
     }
 
     .carousel-navigation {
-        padding: 8px 0;
+        gap: 15px;
+        padding: 6px 0 10px;
+    }
+
+    .carousel-nav-btn {
+        padding: 8px 18px;
+        font-size: 14px;
     }
 }
+
+
