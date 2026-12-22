@@ -186,7 +186,7 @@ footer a:hover {
 }
 
 .carousel-item img{
-    height: 600px;
+    height: auto;
     object-fit: contain;   /* 如果是工程圖建議 contain */
     background: #000;      /* 黑底更專業 */
 }
@@ -219,7 +219,7 @@ footer a:hover {
 .carousel-item img{
     background-color: #ffffff;
     object-fit: contain;   /* 工程圖保持完整比例 */
-    height: 600px;         /* 可自行調整 */
+    height: auto;         /* 可自行調整 */
 }
 
 /* Custom CSS */
