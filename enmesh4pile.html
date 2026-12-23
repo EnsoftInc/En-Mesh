@@ -120,6 +120,36 @@ document.querySelectorAll('img').forEach(img => {
 
 <!-- header.html)-->
 <script>
+	
+document.addEventListener("DOMContentLoaded", function () {
+
+    fetch('header.html')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Unable to load header');
+            }
+            return response.text();
+        })
+        .then(html => {
+
+            const container = document.getElementById('content-container');
+            container.innerHTML = html;
+
+            // Bootstrap 5 Navbar initialization
+            const navbar = container.querySelector('#main_nav');
+
+            if (navbar) {
+                bootstrap.Collapse.getOrCreateInstance(navbar, {
+                    toggle: false
+                });
+            }
+
+        })
+        .catch(error => console.error(error));
+
+});
+</script>
+<!--<script>
   // 獲取外部檔案的內容
   fetch('header.html')
     .then(response => {
@@ -139,6 +169,7 @@ document.querySelectorAll('img').forEach(img => {
       document.getElementById('content-container').innerHTML = '<p>載入內容失敗。</p>';
     });
 </script>
+	-->
 
 </body>
 </html>
