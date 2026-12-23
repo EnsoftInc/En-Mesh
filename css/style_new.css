@@ -189,6 +189,7 @@ footer a:hover {
     height: auto;
     object-fit: contain;   /* 如果是工程圖建議 contain */
     background: #000;      /* 黑底更專業 */
+	
 }
 /* 左右按鈕背景 */
 .carousel-control-prev,
@@ -673,7 +674,7 @@ footer a:hover {
 
 #pileCarousel .carousel-item img {
     display: block;
-    width: 100%;
+	width: 80%;
     height: auto;
     object-fit: contain;
     background-color: #ffffff;
@@ -714,4 +715,42 @@ footer a:hover {
     }
 }
 
+/* 縮小圖片 20%（設為 80%）並強制水平置中 */
+#pileCarousel .carousel-item img {
+    display: block !important;
+    width: 80% !important;
+    max-width: 80% !important;
+    height: auto !important;
+    margin: 0 auto !important; /* 水平置中的關鍵 */
+}
 
+/* 解決手機版按鈕被指示點遮擋的問題 */
+.carousel-navigation {
+    position: relative;
+    z-index: 10;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.carousel-nav-btn {
+    position: relative;
+    z-index: 11;
+    touch-action: manipulation;
+}
+
+@media (max-width: 767.98px) {
+    #pileCarousel .carousel-indicators {
+        position: static;
+        flex-wrap: wrap;
+        margin: 8px 0;
+        z-index: 1;
+    }
+    #pileCarousel .carousel-indicators [data-bs-target] {
+        width: 14px;
+        border-top: 4px solid transparent;
+        border-bottom: 4px solid transparent;
+        margin: 2px;
+    }
+}
