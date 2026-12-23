@@ -182,15 +182,19 @@ footer a:hover {
 /* 圖片輪播區域 */
 #pileCarousel {
     margin-top: 0;
-
 }
 
-.carousel-item img{
-    height: auto;
+/* 縮小圖片 20%（設為 80%）並強制水平置中 */
+.carousel-item img {
+    display: block !important;
+    width: 80% !important;
+    max-width: 80% !important;
+    height: auto !important;
+    margin: 0 auto !important; /* 水平置中的關鍵 */
     object-fit: contain;   /* 如果是工程圖建議 contain */
     background: #000;      /* 黑底更專業 */
-	
 }
+
 /* 左右按鈕背景 */
 .carousel-control-prev,
 .carousel-control-next{
@@ -222,6 +226,8 @@ footer a:hover {
     object-fit: contain;   /* 工程圖保持完整比例 */
     height: auto;         /* 可自行調整 */
 }
+
+
 
 /* Custom CSS */
 .img-zoom-container a img {
@@ -363,6 +369,13 @@ footer a:hover {
         height: 65px;
         border-width: 3px !important;
     }
+	
+	#pileCarousel .carousel-item img{
+    height: auto;
+	width:100%;
+    object-fit: contain;   /* 如果是工程圖建議 contain */
+    background: #000;      /* 黑底更專業 */
+}
 }
 
 /* En-Mesh 外框 */
@@ -715,14 +728,7 @@ footer a:hover {
     }
 }
 
-/* 縮小圖片 20%（設為 80%）並強制水平置中 */
-#pileCarousel .carousel-item img {
-    display: block !important;
-    width: 80% !important;
-    max-width: 80% !important;
-    height: auto !important;
-    margin: 0 auto !important; /* 水平置中的關鍵 */
-}
+
 
 /* 解決手機版按鈕被指示點遮擋的問題 */
 .carousel-navigation {
